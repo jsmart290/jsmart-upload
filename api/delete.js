@@ -3,9 +3,10 @@ const s3=new S3Client({region:'auto',endpoint:'https://'+process.env.R2_ACCOUNT_
 export default async function handler(req,res){
 res.setHeader('Access-Control-Allow-Origin','*');
 res.setHeader('Access-Control-Allow-Methods','DELETE,OPTIONS');
+res.setHeader('Access-Control-Allow-Headers','Content-Type,x-client-key,Authorization');
 if(req.method=='OPTIONS'){res.status(200).end();return;}
 let url=req.query.url||'';
 let key=url.replace(process.env.R2_PUBLIC_URL+'/','');
 await s3.send(new DeleteObjectCommand({Bucket:process.env.R2_BUCKET,Key:key}));
 res.status(200).json({ok:true});
-              }
+}
